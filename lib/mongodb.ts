@@ -29,5 +29,5 @@ export function getMongoClient(): MongoClient {
 }
 
 export function getMongoDb() {
-    return getMongoClient().db();
+    return getMongoClient().db("red_hope");
 }
