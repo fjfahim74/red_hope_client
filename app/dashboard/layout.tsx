@@ -51,7 +51,7 @@ const navigation: Record<string, NavItem[]> = {
         { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
         {
             label: "All Donation Requests",
-            href: "/dashboard/all-donation-requests",
+            href: "/dashboard/all-blood-donation-request",
             icon: Heart,
         },
         { label: "My Profile", href: "/dashboard/profile", icon: UserCircle },
@@ -62,7 +62,7 @@ const navigation: Record<string, NavItem[]> = {
         { label: "All Users", href: "/dashboard/all-users", icon: Users },
         {
             label: "All Donation Requests",
-            href: "/dashboard/all-donation-requests",
+            href: "/dashboard/all-blood-donation-request",
             icon: Heart,
         },
         { label: "My Profile", href: "/dashboard/profile", icon: UserCircle },
