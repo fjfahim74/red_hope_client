@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import districtsJson from "@/data/districts.json";
 import upazilasJson from "@/data/upazilas.json";
 
@@ -37,6 +37,12 @@ export default function LocationFields({
     const [upazilaQuery, setUpazilaQuery] = useState(upazila);
     const [showDistricts, setShowDistricts] = useState(false);
     const [showUpazilas, setShowUpazilas] = useState(false);
+    useEffect(() => {
+        if (disabled) {
+            setDistrictQuery(district);
+            setUpazilaQuery(upazila);
+        }
+    }, [district, upazila, disabled]);
 
     const selectedDistrict = districts.find(
         (item) => item.name === district
