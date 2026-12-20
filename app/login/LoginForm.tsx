@@ -51,13 +51,6 @@ export default function LoginForm({ callbackUrl }: LoginFormProps) {
                 password,
             });
 
-            if (error) {
-                setErrorMessage("Invalid email or password.");
-                setPassword("");
-                passwordRef.current?.focus();
-                return;
-            }
-
             router.push(destination);
             router.refresh();
         } catch {
