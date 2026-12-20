@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --crimson: #B42332;
+  --crimson-hover: #961C29;
+  --charcoal: #292524;
+  --bg: #F8F7F4;
+  --surface: #FFFFFF;
+  --rose: #FCEDEF;
+  --rose-border: #F4C6CB;
+  --text: #20252B;
+  --text-muted: #5B6470;
+  --text-on-dark: #E7E3DC;
+  --border: #E7E3DC;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--rose-border);
+  color: var(--charcoal);
+}
+
+.display-font {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.section-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 25px;
+  border-radius: 8px;
+  background: var(--crimson);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.primary-btn:hover {
+  background: var(--crimson-hover);
+}
+
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 25px;
+  border: 1px solid #C9C3BC;
+  border-radius: 8px;
+  color: var(--charcoal);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.outline-btn:hover {
+  background: var(--rose);
+}
+
+.section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--charcoal);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #D8D4CE;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  color: var(--text);
+}
+
+.form-input:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(180, 35, 50, 0.1);
+}
+
+@media (max-width: 640px) {
+  .section-container {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .primary-btn,
+  .outline-btn {
+    width: 100%;
+  }
 }
