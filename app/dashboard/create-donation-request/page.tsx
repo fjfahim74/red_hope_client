@@ -251,8 +251,8 @@ export default function CreateDonationRequestPage() {
                                             })
                                         }
                                         className={`h-12 rounded-xl border font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${form.bloodGroup === group
-                                                ? "border-2 border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
-                                                : "border-[#E7E3DC] bg-white text-[#292524] hover:border-[#B42332]"
+                                            ? "border-2 border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
+                                            : "border-[#E7E3DC] bg-white text-[#292524] hover:border-[#B42332]"
                                             }`}
                                     >
                                         {group}
@@ -265,17 +265,17 @@ export default function CreateDonationRequestPage() {
                             district={form.recipientDistrict}
                             upazila={form.recipientUpazila}
                             onDistrictChange={(value) =>
-                                setForm({
-                                    ...form,
+                                setForm((previous) => ({
+                                    ...previous,
                                     recipientDistrict: value,
                                     recipientUpazila: "",
-                                })
+                                }))
                             }
                             onUpazilaChange={(value) =>
-                                setForm({
-                                    ...form,
+                                setForm((previous) => ({
+                                    ...previous,
                                     recipientUpazila: value,
-                                })
+                                }))
                             }
                             disabled={isBlocked || isSubmitting}
                         />
