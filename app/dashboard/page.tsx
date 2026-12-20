@@ -167,189 +167,190 @@ export default function DashboardPage() {
                 </section>
 
                 {/* Donor recent requests */}
-                {user?.role === "donor" && (
-                    <section>
-                        <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                            <div>
-                                <p className="text-sm font-medium text-[#B42332]">
-                                    Your activity
-                                </p>
-                                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#292524] sm:text-3xl">
-                                    Recent Donation Requests
-                                </h2>
-                                <p className="mt-2 text-sm text-[#727880]">
-                                    Your three most recent donation requests.
-                                </p>
-                            </div>
-
-                            <Link
-                                href="/dashboard/my-donation-requests"
-                                className="text-sm font-semibold text-[#B42332] hover:underline"
-                            >
-                                View My All Requests →
-                            </Link>
-                        </div>
-
-                        {errorMessage && (
-                            <div className="rounded-xl border border-[#F4C6CB] bg-[#FCEDEF] p-4 text-sm text-[#7A1721]">
-                                {errorMessage}
-                                <button
-                                    onClick={loadRequests}
-                                    className="ml-3 font-semibold underline"
-                                >
-                                    Retry
-                                </button>
-                            </div>
-                        )}
-
-                        <div className="overflow-hidden rounded-2xl border border-[#E7E3DC] bg-white">
-                            {isLoading ? (
-                                <div className="space-y-4 p-6">
-                                    {[1, 2, 3].map((item) => (
-                                        <div
-                                            key={item}
-                                            className="h-16 animate-pulse rounded-lg bg-[#F1EFEA]"
-                                        />
-                                    ))}
-                                </div>
-                            ) : requests.length === 0 ? (
-                                <div className="px-6 py-12 text-center">
-                                    <div className="text-4xl text-[#B42332]">
-                                        ♡
-                                    </div>
-                                    <h3 className="mt-3 font-serif text-xl font-semibold text-[#292524]">
-                                        No donation requests yet
-                                    </h3>
-                                    <p className="mt-2 text-sm text-[#727880]">
-                                        Your recent requests will appear here.
+                {user?.role === "donor" &&
+                    (isLoading || errorMessage || requests.length > 0) && (
+                        <section>
+                            <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                                <div>
+                                    <p className="text-sm font-medium text-[#B42332]">
+                                        Your activity
                                     </p>
-                                    <Link
-                                        href="/dashboard/create-donation-request"
-                                        className="mt-5 inline-flex rounded-xl bg-[#B42332] px-5 py-3 text-sm font-semibold text-white hover:bg-[#961C29]"
-                                    >
-                                        Create Your First Request
-                                    </Link>
+                                    <h2 className="mt-1 font-serif text-2xl font-semibold text-[#292524] sm:text-3xl">
+                                        Recent Donation Requests
+                                    </h2>
+                                    <p className="mt-2 text-sm text-[#727880]">
+                                        Your three most recent donation requests.
+                                    </p>
                                 </div>
-                            ) : (
-                                <div className="overflow-x-auto">
-                                    <table className="w-full min-w-[1100px] text-left">
-                                        <thead className="bg-[#F8F7F4] text-xs uppercase tracking-wide text-[#727880]">
-                                            <tr>
-                                                <th className="px-5 py-4">Recipient</th>
-                                                <th className="px-5 py-4">Location</th>
-                                                <th className="px-5 py-4">Date & Time</th>
-                                                <th className="px-5 py-4">Blood Group</th>
-                                                <th className="px-5 py-4">Status</th>
-                                                <th className="px-5 py-4">Donor Information</th>
-                                                <th className="px-5 py-4">Actions</th>
-                                            </tr>
-                                        </thead>
 
-                                        <tbody className="divide-y divide-[#E7E3DC]">
-                                            {requests.map((request) => (
-                                                <tr key={request._id}>
-                                                    <td className="px-5 py-5">
-                                                        <p className="font-medium text-[#292524]">
-                                                            {request.recipientName}
-                                                        </p>
-                                                        <p className="mt-1 text-xs text-[#727880]">
-                                                            {request.hospitalName}
-                                                        </p>
-                                                    </td>
+                                <Link
+                                    href="/dashboard/my-donation-requests"
+                                    className="text-sm font-semibold text-[#B42332] hover:underline"
+                                >
+                                    View My All Requests →
+                                </Link>
+                            </div>
 
-                                                    <td className="px-5 py-5 text-sm text-[#5B6470]">
-                                                        {request.recipientUpazila},{" "}
-                                                        {request.recipientDistrict}
-                                                    </td>
-
-                                                    <td className="px-5 py-5 text-sm text-[#5B6470]">
-                                                        {request.donationDate}
-                                                        <p className="mt-1 text-xs text-[#727880]">
-                                                            {request.donationTime}
-                                                        </p>
-                                                    </td>
-
-                                                    <td className="px-5 py-5">
-                                                        <span className="rounded-lg bg-[#FCEDEF] px-3 py-1.5 text-sm font-bold text-[#B42332]">
-                                                            {request.bloodGroup}
-                                                        </span>
-                                                    </td>
-
-                                                    <td className="px-5 py-5">
-                                                        <span className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${statusStyle(request.donationStatus)}`}>
-                                                            {request.donationStatus === "inprogress"
-                                                                ? "In Progress"
-                                                                : request.donationStatus}
-                                                        </span>
-                                                    </td>
-
-                                                    <td className="px-5 py-5 text-sm text-[#5B6470]">
-                                                        {request.donationStatus === "inprogress" ? (
-                                                            <>
-                                                                <p>{request.donorName || "Donor"}</p>
-                                                                <p className="mt-1 text-xs">{request.donorEmail || "—"}</p>
-                                                            </>
-                                                        ) : (
-                                                            <span className="text-[#9A9690]">—</span>
-                                                        )}
-                                                    </td>
-
-                                                    <td className="px-5 py-5">
-                                                        <div className="flex flex-wrap items-center gap-2">
-                                                            <Link
-                                                                href={`/donation-requests/${request._id}`}
-                                                                className="text-xs font-semibold text-[#B42332] hover:underline"
-                                                            >
-                                                                View
-                                                            </Link>
-
-                                                            {request.donationStatus === "pending" && (
-                                                                <>
-                                                                    <Link
-                                                                        href="/dashboard/my-donation-requests"
-                                                                        className="text-xs font-semibold text-blue-700 hover:underline"
-                                                                    >
-                                                                        Edit
-                                                                    </Link>
-                                                                    <button
-                                                                        onClick={() => handleDelete(request._id)}
-                                                                        disabled={actionId === request._id}
-                                                                        className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50"
-                                                                    >
-                                                                        Delete
-                                                                    </button>
-                                                                </>
-                                                            )}
-
-                                                            {request.donationStatus === "inprogress" && (
-                                                                <>
-                                                                    <button
-                                                                        onClick={() => handleStatusUpdate(request._id, "done")}
-                                                                        disabled={actionId === request._id}
-                                                                        className="text-xs font-semibold text-green-700 hover:underline disabled:opacity-50"
-                                                                    >
-                                                                        Done
-                                                                    </button>
-                                                                    <button
-                                                                        onClick={() => handleStatusUpdate(request._id, "canceled")}
-                                                                        disabled={actionId === request._id}
-                                                                        className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50"
-                                                                    >
-                                                                        Cancel
-                                                                    </button>
-                                                                </>
-                                                            )}
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
+                            {errorMessage && (
+                                <div className="rounded-xl border border-[#F4C6CB] bg-[#FCEDEF] p-4 text-sm text-[#7A1721]">
+                                    {errorMessage}
+                                    <button
+                                        onClick={loadRequests}
+                                        className="ml-3 font-semibold underline"
+                                    >
+                                        Retry
+                                    </button>
                                 </div>
                             )}
-                        </div>
-                    </section>
-                )}
+
+                            <div className="overflow-hidden rounded-2xl border border-[#E7E3DC] bg-white">
+                                {isLoading ? (
+                                    <div className="space-y-4 p-6">
+                                        {[1, 2, 3].map((item) => (
+                                            <div
+                                                key={item}
+                                                className="h-16 animate-pulse rounded-lg bg-[#F1EFEA]"
+                                            />
+                                        ))}
+                                    </div>
+                                ) : requests.length === 0 ? (
+                                    <div className="px-6 py-12 text-center">
+                                        <div className="text-4xl text-[#B42332]">
+                                            ♡
+                                        </div>
+                                        <h3 className="mt-3 font-serif text-xl font-semibold text-[#292524]">
+                                            No donation requests yet
+                                        </h3>
+                                        <p className="mt-2 text-sm text-[#727880]">
+                                            Your recent requests will appear here.
+                                        </p>
+                                        <Link
+                                            href="/dashboard/create-donation-request"
+                                            className="mt-5 inline-flex rounded-xl bg-[#B42332] px-5 py-3 text-sm font-semibold text-white hover:bg-[#961C29]"
+                                        >
+                                            Create Your First Request
+                                        </Link>
+                                    </div>
+                                ) : (
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full min-w-[1100px] text-left">
+                                            <thead className="bg-[#F8F7F4] text-xs uppercase tracking-wide text-[#727880]">
+                                                <tr>
+                                                    <th className="px-5 py-4">Recipient</th>
+                                                    <th className="px-5 py-4">Location</th>
+                                                    <th className="px-5 py-4">Date & Time</th>
+                                                    <th className="px-5 py-4">Blood Group</th>
+                                                    <th className="px-5 py-4">Status</th>
+                                                    <th className="px-5 py-4">Donor Information</th>
+                                                    <th className="px-5 py-4">Actions</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody className="divide-y divide-[#E7E3DC]">
+                                                {requests.map((request) => (
+                                                    <tr key={request._id}>
+                                                        <td className="px-5 py-5">
+                                                            <p className="font-medium text-[#292524]">
+                                                                {request.recipientName}
+                                                            </p>
+                                                            <p className="mt-1 text-xs text-[#727880]">
+                                                                {request.hospitalName}
+                                                            </p>
+                                                        </td>
+
+                                                        <td className="px-5 py-5 text-sm text-[#5B6470]">
+                                                            {request.recipientUpazila},{" "}
+                                                            {request.recipientDistrict}
+                                                        </td>
+
+                                                        <td className="px-5 py-5 text-sm text-[#5B6470]">
+                                                            {request.donationDate}
+                                                            <p className="mt-1 text-xs text-[#727880]">
+                                                                {request.donationTime}
+                                                            </p>
+                                                        </td>
+
+                                                        <td className="px-5 py-5">
+                                                            <span className="rounded-lg bg-[#FCEDEF] px-3 py-1.5 text-sm font-bold text-[#B42332]">
+                                                                {request.bloodGroup}
+                                                            </span>
+                                                        </td>
+
+                                                        <td className="px-5 py-5">
+                                                            <span className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${statusStyle(request.donationStatus)}`}>
+                                                                {request.donationStatus === "inprogress"
+                                                                    ? "In Progress"
+                                                                    : request.donationStatus}
+                                                            </span>
+                                                        </td>
+
+                                                        <td className="px-5 py-5 text-sm text-[#5B6470]">
+                                                            {request.donationStatus === "inprogress" ? (
+                                                                <>
+                                                                    <p>{request.donorName || "Donor"}</p>
+                                                                    <p className="mt-1 text-xs">{request.donorEmail || "—"}</p>
+                                                                </>
+                                                            ) : (
+                                                                <span className="text-[#9A9690]">—</span>
+                                                            )}
+                                                        </td>
+
+                                                        <td className="px-5 py-5">
+                                                            <div className="flex flex-wrap items-center gap-2">
+                                                                <Link
+                                                                    href={`/donation-requests/${request._id}`}
+                                                                    className="text-xs font-semibold text-[#B42332] hover:underline"
+                                                                >
+                                                                    View
+                                                                </Link>
+
+                                                                {request.donationStatus === "pending" && (
+                                                                    <>
+                                                                        <Link
+                                                                            href="/dashboard/my-donation-requests"
+                                                                            className="text-xs font-semibold text-blue-700 hover:underline"
+                                                                        >
+                                                                            Edit
+                                                                        </Link>
+                                                                        <button
+                                                                            onClick={() => handleDelete(request._id)}
+                                                                            disabled={actionId === request._id}
+                                                                            className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50"
+                                                                        >
+                                                                            Delete
+                                                                        </button>
+                                                                    </>
+                                                                )}
+
+                                                                {request.donationStatus === "inprogress" && (
+                                                                    <>
+                                                                        <button
+                                                                            onClick={() => handleStatusUpdate(request._id, "done")}
+                                                                            disabled={actionId === request._id}
+                                                                            className="text-xs font-semibold text-green-700 hover:underline disabled:opacity-50"
+                                                                        >
+                                                                            Done
+                                                                        </button>
+                                                                        <button
+                                                                            onClick={() => handleStatusUpdate(request._id, "canceled")}
+                                                                            disabled={actionId === request._id}
+                                                                            className="text-xs font-semibold text-red-700 hover:underline disabled:opacity-50"
+                                                                        >
+                                                                            Cancel
+                                                                        </button>
+                                                                    </>
+                                                                )}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </div>
+                        </section>
+                    )}
 
                 {user?.role !== "donor" && (
                     <section className="rounded-2xl border border-[#E7E3DC] bg-white p-8">

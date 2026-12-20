@@ -33,6 +33,8 @@ export default function MyDonationRequestsPage() {
     const { data: session, isPending } = authClient.useSession();
 
     const [requests, setRequests] = useState<DonationRequest[]>([]);
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 10;
     const [activeFilter, setActiveFilter] =
         useState<(typeof filters)[number]>("all");
     const [isLoading, setIsLoading] = useState(true);
@@ -80,6 +82,18 @@ export default function MyDonationRequestsPage() {
             : requests.filter(
                 (request) => request.donationStatus === activeFilter
             );
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredRequests.length / itemsPerPage)
+    );
+
+    const safeCurrentPage = Math.min(currentPage, totalPages);
+
+    const paginatedRequests = filteredRequests.slice(
+        (safeCurrentPage - 1) * itemsPerPage,
+        safeCurrentPage * itemsPerPage
+    );
 
     const handleDelete = async (id: string) => {
         if (!window.confirm("Are you sure you want to delete this request?")) {
@@ -248,10 +262,13 @@ export default function MyDonationRequestsPage() {
                     {filters.map((filter) => (
                         <button
                             key={filter}
-                            onClick={() => setActiveFilter(filter)}
+                            onClick={() => {
+                                setActiveFilter(filter);
+                                setCurrentPage(1);
+                            }}
                             className={`rounded-full px-4 py-2 text-sm font-medium capitalize transition ${activeFilter === filter
-                                    ? "bg-[#B42332] text-white"
-                                    : "border border-[#E7E3DC] bg-white text-[#5B6470] hover:border-[#B42332]"
+                                ? "bg-[#B42332] text-white"
+                                : "border border-[#E7E3DC] bg-white text-[#5B6470] hover:border-[#B42332]"
                                 }`}
                         >
                             {filter === "inprogress"
@@ -320,11 +337,12 @@ export default function MyDonationRequestsPage() {
                                         <th className="px-5 py-4">Location</th>
                                         <th className="px-5 py-4">Donation Date</th>
                                         <th className="px-5 py-4">Status</th>
+                                        <th className="px-5 py-4">Donor Information</th>
                                         <th className="px-5 py-4">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-[#E7E3DC]">
-                                    {filteredRequests.map((request) => (
+                                    {paginatedRequests.map((request) => (
                                         <tr key={request._id}>
                                             <td className="px-5 py-5">
                                                 <p className="font-medium text-[#292524]">
@@ -362,6 +380,19 @@ export default function MyDonationRequestsPage() {
                                                         ? "In Progress"
                                                         : request.donationStatus}
                                                 </span>
+                                            </td>
+
+                                            <td className="px-5 py-5 text-sm text-[#5B6470]">
+                                                {request.donationStatus === "inprogress" ? (
+                                                    <>
+                                                        <p>{request.donorName || "Donor"}</p>
+                                                        <p className="mt-1 text-xs">
+                                                            {request.donorEmail || "—"}
+                                                        </p>
+                                                    </>
+                                                ) : (
+                                                    <span className="text-[#9A9690]">—</span>
+                                                )}
                                             </td>
 
                                             <td className="px-5 py-5">
@@ -450,6 +481,47 @@ export default function MyDonationRequestsPage() {
                             </table>
                         </div>
                     )}
+
+                    {!isLoading && filteredRequests.length > 0 && (
+                        <div className="flex flex-col gap-3 border-t border-[#E7E3DC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                            <p className="text-sm text-[#727880]">
+                                Showing{" "}
+                                {(safeCurrentPage - 1) * itemsPerPage + 1}
+                                {"–"}
+                                {Math.min(
+                                    safeCurrentPage * itemsPerPage,
+                                    filteredRequests.length
+                                )}{" "}
+                                of {filteredRequests.length} requests
+                            </p>
+
+                            <div className="flex items-center gap-2">
+                                <button
+                                    onClick={() =>
+                                        setCurrentPage(safeCurrentPage - 1)
+                                    }
+                                    disabled={safeCurrentPage === 1}
+                                    className="rounded-lg border border-[#E7E3DC] px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                                >
+                                    Previous
+                                </button>
+
+                                <span className="px-2 text-sm text-[#292524]">
+                                    Page {safeCurrentPage} of {totalPages}
+                                </span>
+
+                                <button
+                                    onClick={() =>
+                                        setCurrentPage(safeCurrentPage + 1)
+                                    }
+                                    disabled={safeCurrentPage === totalPages}
+                                    className="rounded-lg border border-[#E7E3DC] px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                                >
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -503,8 +575,8 @@ export default function MyDonationRequestsPage() {
                                                 }))
                                             }
                                             className={`rounded-lg border py-2 text-sm font-semibold ${editForm.bloodGroup === group
-                                                    ? "border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
-                                                    : "border-[#E7E3DC] text-[#292524]"
+                                                ? "border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
+                                                : "border-[#E7E3DC] text-[#292524]"
                                                 }`}
                                         >
                                             {group}
