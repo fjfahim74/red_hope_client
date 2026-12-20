@@ -57,13 +57,9 @@ function DonationRequestDetailsContent() {
             setDonating(true);
             setDonationError("");
 
-            await donationRequestService.donate(id);
+            const updatedRequest = await donationRequestService.donate(id);
 
-            setRequest((previous) =>
-                previous
-                    ? { ...previous, donationStatus: "inprogress" }
-                    : previous
-            );
+            setRequest(updatedRequest);;
 
             setDonationSuccess(true);
         } catch {
@@ -255,6 +251,21 @@ function DonationRequestDetailsContent() {
                                 {request.requesterEmail}
                             </p>
                         </div>
+                        {request.donorName && request.donorEmail && (
+                            <div className="rounded-2xl border border-[#F4C6CB] bg-[#FCEDEF] p-6">
+                                <h3 className="font-serif text-xl font-semibold text-[#B42332]">
+                                    Donor Information
+                                </h3>
+
+                                <p className="mt-3 font-medium text-stone-800">
+                                    {request.donorName}
+                                </p>
+
+                                <p className="mt-1 break-all text-sm text-stone-600">
+                                    {request.donorEmail}
+                                </p>
+                            </div>
+                        )}
                     </aside>
                 </div>
             </div>
