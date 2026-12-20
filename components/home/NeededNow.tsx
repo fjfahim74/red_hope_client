@@ -1,6 +1,50 @@
+
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import RequestCard from "@/components/donation-requests/RequestCard";
+import {
+    donationRequestService,
+    type DonationRequest,
+} from "@/services/donationRequest.service";
 
 export default function NeededNow() {
+    const [requests, setRequests] = useState<DonationRequest[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    const loadRequests = useCallback(async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const data = await donationRequestService.getPublicRequests();
+
+            const latestRequests = [...data]
+                .sort(
+                    (a, b) =>
+                        new Date(b.createdAt).getTime() -
+                        new Date(a.createdAt).getTime()
+                )
+                .slice(0, 3);
+
+            setRequests(latestRequests);
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Failed to load donation requests."
+            );
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        loadRequests();
+    }, [loadRequests]);
+
     return (
         <section className="bg-white py-20">
             <div className="section-container">
@@ -25,23 +69,59 @@ export default function NeededNow() {
                     </Link>
                 </div>
 
-                <div className="rounded-2xl border border-[#F4C6CB] bg-[#FCEDEF]/60 px-6 py-14 text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-3xl text-[#B42332]">
-                        ♥
+                {loading ? (
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {[1, 2, 3].map((item) => (
+                            <div
+                                key={item}
+                                className="h-52 animate-pulse rounded-2xl border border-[#E7E3DC] bg-[#F8F7F4] p-5"
+                            >
+                                <div className="h-14 w-14 rounded-xl bg-[#E7E3DC]" />
+                                <div className="mt-5 h-4 w-3/4 rounded bg-[#E7E3DC]" />
+                                <div className="mt-4 h-3 w-1/2 rounded bg-[#E7E3DC]" />
+                                <div className="mt-8 h-9 rounded bg-[#E7E3DC]" />
+                            </div>
+                        ))}
                     </div>
+                ) : error ? (
+                    <div className="rounded-2xl border border-[#F4C6CB] bg-[#FCEDEF] p-8 text-center">
+                        <p className="text-sm text-[#7A1721]">{error}</p>
 
-                    <h3 className="display-font mt-5 text-2xl font-bold text-[#292524]">
-                        No urgent requests right now.
-                    </h3>
+                        <button
+                            onClick={loadRequests}
+                            className="mt-4 font-semibold text-[#B42332] hover:underline"
+                        >
+                            Try again
+                        </button>
+                    </div>
+                ) : requests.length > 0 ? (
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {requests.map((request) => (
+                            <RequestCard
+                                key={request._id}
+                                request={request}
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="rounded-2xl border border-[#F4C6CB] bg-[#FCEDEF]/60 px-6 py-14 text-center">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-3xl text-[#B42332]">
+                            ♥
+                        </div>
 
-                    <p className="mt-2 text-[#5B6470]">
-                        Thank you for being ready. Your willingness to help matters.
-                    </p>
+                        <h3 className="display-font mt-5 text-2xl font-bold text-[#292524]">
+                            No urgent requests right now.
+                        </h3>
 
-                    <Link href="/register" className="primary-btn mt-6">
-                        Become a Donor
-                    </Link>
-                </div>
+                        <p className="mt-2 text-[#5B6470]">
+                            Thank you for being ready. Your willingness to help matters.
+                        </p>
+
+                        <Link href="/register" className="primary-btn mt-6">
+                            Become a Donor
+                        </Link>
+                    </div>
+                )}
             </div>
         </section>
     );

@@ -41,7 +41,9 @@ const BASE_URL = "/donation-requests";
 
 export const donationRequestService = {
     getPublicRequests: () =>
-        apiRequest<DonationRequest[]>(`${BASE_URL}`),
+        apiRequest<DonationRequest[]>(`${BASE_URL}`, {
+            requiresAuth: false,
+        }),
 
     createRequest: (data: CreateDonationRequest) =>
         apiRequest<DonationRequest>(`${BASE_URL}`, {
