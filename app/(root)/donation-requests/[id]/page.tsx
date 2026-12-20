@@ -7,8 +7,9 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { donationRequestService } from "@/services/donationRequest.service";
 import type { DonationRequest } from "@/services/donationRequest.service";
+import { Suspense } from "react";
 
-export default function DonationRequestDetailsPage() {
+function DonationRequestDetailsContent() {
     const params = useParams();
     const router = useRouter();
     const id = params.id as string;
@@ -390,5 +391,12 @@ function Detail({
             </p>
             <div className="text-sm leading-6 text-stone-800">{children}</div>
         </div>
+    );
+}
+export default function DonationRequestDetailsPage() {
+    return (
+        <Suspense fallback={<div className="py-20 text-center">Loading...</div>}>
+            <DonationRequestDetailsContent />
+        </Suspense>
     );
 }
