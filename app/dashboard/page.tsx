@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import AdminOverview from "@/components/dashboard/AdminOverview";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -130,6 +131,10 @@ export default function DashboardPage() {
                 <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F4C6CB] border-t-[#B42332]" />
             </div>
         );
+    }
+
+    if (user?.role === "admin") {
+        return <AdminOverview userName={user.name ?? "Admin"} />;
     }
 
     return (

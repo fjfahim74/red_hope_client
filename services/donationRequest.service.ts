@@ -45,6 +45,9 @@ export const donationRequestService = {
             requiresAuth: false,
         }),
 
+    getAllRequests: () =>
+        apiRequest<DonationRequest[]>(`${BASE_URL}/admin/all`),
+
     createRequest: (data: CreateDonationRequest) =>
         apiRequest<DonationRequest>(`${BASE_URL}`, {
             method: "POST",
@@ -73,7 +76,10 @@ export const donationRequestService = {
             method: "POST",
         }),
 
-    updateStatus: (id: string, status: "done" | "canceled") =>
+    updateStatus: (
+        id: string,
+        status: "pending" | "inprogress" | "done" | "canceled"
+    ) =>
         apiRequest<DonationRequest>(`${BASE_URL}/${id}/status`, {
             method: "PATCH",
             body: JSON.stringify({ status }),
