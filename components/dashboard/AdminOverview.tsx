@@ -21,8 +21,10 @@ const statusColors: Record<string, string> = {
 
 export default function AdminOverview({
     userName,
+    role,
 }: {
     userName: string;
+    role: "admin" | "volunteer";
 }) {
     const [data, setData] = useState<OverviewData | null>(null);
     const [loading, setLoading] = useState(true);
@@ -62,7 +64,10 @@ export default function AdminOverview({
         },
         {
             label: "Total Funding",
-            value: `৳${(data?.totalFunding ?? 0).toLocaleString()}`,
+            value:
+                data?.totalFunding == null
+                    ? "Not connected"
+                    : `৳${data.totalFunding.toLocaleString()}`,
             icon: Wallet,
         },
     ];
@@ -109,7 +114,7 @@ export default function AdminOverview({
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <p className="text-sm font-medium text-[#B42332]">
-                        ADMINISTRATION
+                        {role === "admin" ? "ADMINISTRATION" : "VOLUNTEER DASHBOARD"}
                     </p>
                     <h1 className="mt-2 font-serif text-3xl font-semibold text-[#292524]">
                         Welcome back, {userName}!

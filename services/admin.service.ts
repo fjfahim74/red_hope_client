@@ -3,7 +3,7 @@ import { apiRequest } from "@/lib/api";
 export interface AdminOverview {
     totalUsers: number;
     totalDonationRequests: number;
-    totalFunding: number;
+    totalFunding: number | null;
     requestsByStatus: {
         status: string;
         count: number;

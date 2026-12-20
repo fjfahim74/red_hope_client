@@ -28,6 +28,8 @@ const emptyForm: UpdateDonationRequest = {
 export default function AllDonationRequestsPage() {
     const router = useRouter();
     const { data: session, isPending } = authClient.useSession();
+    const isAdmin = session?.user.role === "admin";
+    const isVolunteer = session?.user.role === "volunteer";
 
     const [requests, setRequests] = useState<DonationRequest[]>([]);
     const [filter, setFilter] = useState<(typeof filters)[number]>("all");
@@ -64,8 +66,8 @@ export default function AllDonationRequestsPage() {
     }, [isPending, session, router]);
 
     useEffect(() => {
-        if (session?.user.role === "admin") loadRequests();
-    }, [session, loadRequests]);
+        if (isAdmin || isVolunteer) loadRequests();
+    }, [isAdmin, isVolunteer, loadRequests]);
 
     const updateStatus = async (
         request: DonationRequest,
@@ -197,7 +199,7 @@ export default function AllDonationRequestsPage() {
         return <div className="p-10 text-center">Loading...</div>;
     }
 
-    if (session.user.role !== "admin") {
+    if (!isAdmin && !isVolunteer) {
         return (
             <div className="rounded-xl bg-white p-10 text-center">
                 <h2 className="font-semibold text-[#292524]">
@@ -240,8 +242,8 @@ export default function AllDonationRequestsPage() {
                             key={item}
                             onClick={() => setFilter(item)}
                             className={`rounded-full px-4 py-2 text-sm font-medium capitalize ${filter === item
-                                    ? "bg-[#B42332] text-white"
-                                    : "border border-[#E7E3DC] bg-white text-[#5B6470]"
+                                ? "bg-[#B42332] text-white"
+                                : "border border-[#E7E3DC] bg-white text-[#5B6470]"
                                 }`}
                         >
                             {item === "inprogress" ? "In Progress" : item}
@@ -344,6 +346,7 @@ export default function AllDonationRequestsPage() {
                                             </span>
                                         </td>
 
+
                                         <td className="px-4 py-4">
                                             <div className="flex flex-wrap gap-2">
                                                 <Link
@@ -353,40 +356,65 @@ export default function AllDonationRequestsPage() {
                                                     View
                                                 </Link>
 
-                                                <button
-                                                    disabled={actionId === request._id}
-                                                    onClick={() => openEdit(request)}
-                                                    className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700"
-                                                >
-                                                    Edit
-                                                </button>
+                                                {isAdmin && (
+                                                    <>
+                                                        <button
+                                                            disabled={actionId === request._id}
+                                                            onClick={() => openEdit(request)}
+                                                            className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700"
+                                                        >
+                                                            Edit
+                                                        </button>
 
-                                                <select
-                                                    value={request.donationStatus}
-                                                    disabled={actionId === request._id}
-                                                    onChange={(event) =>
-                                                        updateStatus(
-                                                            request,
-                                                            event.target.value as DonationRequest["donationStatus"]
-                                                        )
-                                                    }
-                                                    className="rounded-lg border border-[#E7E3DC] bg-white px-2 py-2 text-xs capitalize"
-                                                >
-                                                    <option value="pending">Pending</option>
-                                                    <option value="inprogress">In Progress</option>
-                                                    <option value="done">Done</option>
-                                                    <option value="canceled">Canceled</option>
-                                                </select>
+                                                        <select
+                                                            value={request.donationStatus}
+                                                            disabled={actionId === request._id}
+                                                            onChange={(event) =>
+                                                                updateStatus(
+                                                                    request,
+                                                                    event.target.value as DonationRequest["donationStatus"]
+                                                                )
+                                                            }
+                                                            className="rounded-lg border border-[#E7E3DC] bg-white px-2 py-2 text-xs capitalize"
+                                                        >
+                                                            <option value="pending">Pending</option>
+                                                            <option value="inprogress">In Progress</option>
+                                                            <option value="done">Done</option>
+                                                            <option value="canceled">Canceled</option>
+                                                        </select>
 
-                                                <button
-                                                    disabled={actionId === request._id}
-                                                    onClick={() => deleteRequest(request)}
-                                                    className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
-                                                >
-                                                    Delete
-                                                </button>
+                                                        <button
+                                                            disabled={actionId === request._id}
+                                                            onClick={() => deleteRequest(request)}
+                                                            className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
+                                                        >
+                                                            Delete
+                                                        </button>
+                                                    </>
+                                                )}
+
+                                                {isVolunteer && request.donationStatus === "inprogress" && (
+                                                    <>
+                                                        <button
+                                                            disabled={actionId === request._id}
+                                                            onClick={() => updateStatus(request, "done")}
+                                                            className="rounded-lg bg-green-50 px-3 py-2 text-xs font-medium text-green-700 disabled:opacity-50"
+                                                        >
+                                                            Done
+                                                        </button>
+
+                                                        <button
+                                                            disabled={actionId === request._id}
+                                                            onClick={() => updateStatus(request, "canceled")}
+                                                            className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 disabled:opacity-50"
+                                                        >
+                                                            Cancel
+                                                        </button>
+                                                    </>
+                                                )}
                                             </div>
                                         </td>
+
                                     </tr>
                                 ))}
                             </tbody>

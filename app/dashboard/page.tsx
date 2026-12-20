@@ -133,8 +133,13 @@ export default function DashboardPage() {
         );
     }
 
-    if (user?.role === "admin") {
-        return <AdminOverview userName={user.name ?? "Admin"} />;
+    if (user?.role === "admin" || user?.role === "volunteer") {
+        return (
+            <AdminOverview
+                userName={user.name ?? "User"}
+                role={user.role}
+            />
+        );
     }
 
     return (
