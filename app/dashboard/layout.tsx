@@ -443,9 +443,16 @@ export default function DashboardLayout({
                     </div>
                 )}
 
-                {/* Full-width page content */}
                 <main className="min-h-[calc(100vh-4rem)] w-full min-w-0 pb-20">
-                    {children}
+                    <div
+                        className={
+                            role === "admin" || role === "volunteer"
+                                ? "px-4 py-8 sm:px-6 lg:px-8"
+                                : ""
+                        }
+                    >
+                        {children}
+                    </div>
                 </main>
             </div>
         </div>
