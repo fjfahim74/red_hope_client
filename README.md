@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RedHope — Blood Donation Application
 
-## Getting Started
+RedHope is a blood donation platform that connects blood donors with people in need. Users can find suitable donors, create blood donation requests, respond to requests, and manage their donation activities through a role-based dashboard.
 
-First, run the development server:
+## 🚀 Technologies & NPM Packages Used
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Better Auth
+- MongoDB
+- Lucide React
+- React Markdown
+- Remark GFM
+- JOSE
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. User Authentication & Profile Management
+Users can register and log in securely. New accounts receive the Donor role by default. Users can manage their profile information, including their name, avatar, blood group, district, and upazila.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Blood Donation Requests
+Donors can create, view, update, and delete their own blood donation requests. Requests include recipient information, location, blood group, donation date, time, and current status.
 
-## Learn More
+### 3. Donation Management
+Donors can respond to pending donation requests. Donation statuses can be managed throughout the donation process.
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Donor Search
+Search for donors using blood group, district, and upazila filters to find suitable blood donors.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 5. Role-Based Dashboards
+Separate dashboards for Donors, Volunteers, and Admins provide access to features and management tools according to their permissions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 6. Admin & Volunteer Management
+Admins can manage users, update roles, block or unblock accounts, and manage blood donation requests. Volunteers can view all requests, filter them, and update donation statuses.
 
-## Deploy on Vercel
+### 7. Funding & Secure Payments
+Users can contribute funds to support the platform through Stripe-powered online payments. Funding records and total contributions are available through the dashboard.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 8. AI-Powered Blood Donation Chatbot
+An AI-powered chatbot provides basic information about donor eligibility, preparation, the donation process, and aftercare.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 9. JWT-Based API Security
+Private backend APIs are protected using JWT verification and role-based authorization.
+
+### 10. Responsive Interface
+A responsive interface provides a consistent experience across mobile, tablet, and desktop devices.
+
+## 📌 Project Purpose
+
+RedHope aims to make blood donation easier and more accessible by connecting donors with people who urgently need blood. It provides a centralized platform for donor discovery, donation request management, and community support.
+
+## 🔗 Live Website
+
+Pending deployment.

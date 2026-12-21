@@ -5,7 +5,7 @@ import ChatbotProvider from "@/components/chatbot/ChatbotProvider";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "RedHope | Blood Donation Community",
+  title: "RedHope",
   description:
     "Find blood donors, create donation requests, and help save lives with RedHope.",
 };
