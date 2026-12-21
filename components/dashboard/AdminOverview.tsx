@@ -67,7 +67,10 @@ export default function AdminOverview({
             value:
                 data?.totalFunding == null
                     ? "Not connected"
-                    : `৳${data.totalFunding.toLocaleString()}`,
+                    : `${data.totalFunding.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                    })}`,
             icon: Wallet,
         },
     ];
