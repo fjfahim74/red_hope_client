@@ -43,9 +43,11 @@ export default function AllUsersPage() {
         }
     }, [isPending, session, router]);
 
+    const userRole = session?.user.role;
+
     useEffect(() => {
-        if (session?.user.role === "admin") loadUsers();
-    }, [session, loadUsers]);
+        if (userRole === "admin") loadUsers();
+    }, [userRole, loadUsers]);
 
     const currentUserId = session?.user.id;
 
@@ -121,8 +123,8 @@ export default function AllUsersPage() {
                             key={item}
                             onClick={() => setFilter(item)}
                             className={`rounded-full px-4 py-2 text-sm font-medium capitalize ${filter === item
-                                    ? "bg-[#B42332] text-white"
-                                    : "border border-[#E7E3DC] bg-white text-[#5B6470]"
+                                ? "bg-[#B42332] text-white"
+                                : "border border-[#E7E3DC] bg-white text-[#5B6470]"
                                 }`}
                         >
                             {item}
@@ -228,8 +230,8 @@ export default function AllUsersPage() {
 
                                                 <td className="px-5 py-4">
                                                     <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${user.status === "active"
-                                                            ? "bg-green-50 text-green-700"
-                                                            : "bg-red-50 text-red-700"
+                                                        ? "bg-green-50 text-green-700"
+                                                        : "bg-red-50 text-red-700"
                                                         }`}>
                                                         {user.status}
                                                     </span>
@@ -256,8 +258,8 @@ export default function AllUsersPage() {
                                                             )
                                                         }
                                                         className={`rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-40 ${user.status === "active"
-                                                                ? "bg-red-50 text-red-700"
-                                                                : "bg-green-50 text-green-700"
+                                                            ? "bg-red-50 text-red-700"
+                                                            : "bg-green-50 text-green-700"
                                                             }`}
                                                     >
                                                         {user.status === "active" ? "Block" : "Unblock"}
