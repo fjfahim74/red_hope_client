@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
+import { ChevronDown } from "lucide-react";
 
 export default function Navbar() {
     const router = useRouter();
@@ -59,15 +60,23 @@ export default function Navbar() {
                                 onClick={() => setMenuOpen(!menuOpen)}
                                 className="flex items-center gap-2 rounded-full border border-[#E7E3DC] bg-white p-1.5 pr-4"
                             >
-                                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEDEF] font-bold text-[#B42332]">
-                                    {user.name?.charAt(0).toUpperCase() || "U"}
+                                <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#FCEDEF] font-bold text-[#B42332]">
+                                    {user.image ? (
+                                        <img
+                                            src={user.image}
+                                            alt={user.name || "User"}
+                                            className="h-full w-full object-cover"
+                                        />
+                                    ) : (
+                                        user.name?.charAt(0).toUpperCase() || "U"
+                                    )}
                                 </span>
 
                                 <span className="max-w-[120px] truncate text-sm font-semibold">
                                     {user.name}
                                 </span>
 
-                                <span>⌄</span>
+                                <ChevronDown className="h-4 w-4 shrink-0 text-[#78716C]" />
                             </button>
 
                             {menuOpen && (

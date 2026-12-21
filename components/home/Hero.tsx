@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import { ArrowRight, Search } from "lucide-react";
 
 export default function Hero() {
     const { data: session } = authClient.useSession();
@@ -27,12 +28,16 @@ export default function Hero() {
                     </p>
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                        <Link href={user ? "/dashboard" : "/register"} className="primary-btn">
+                        <Link
+                            href={user ? "/dashboard" : "/register"}
+                            className="primary-btn"
+                        >
                             {user ? "Go to Dashboard" : "Join as a Donor"}
-                            <span className="ml-2">→</span>
+                            <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
 
                         <Link href="/search" className="outline-btn">
+                            <Search className="mr-2 h-4 w-4" />
                             Search Donors
                         </Link>
                     </div>

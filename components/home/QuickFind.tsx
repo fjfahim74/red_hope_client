@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+import { Search } from "lucide-react";
 
 export default function QuickFind() {
     return (
@@ -31,7 +32,8 @@ export default function QuickFind() {
                 </div>
 
                 <Link href="/search" className="primary-btn mt-9">
-                    Search Donors →
+                    <Search className="mr-2 h-4 w-4" />
+                    Search Donors
                 </Link>
             </div>
         </section>

@@ -8,6 +8,7 @@ import {
     donationRequestService,
     type DonationRequest,
 } from "@/services/donationRequest.service";
+import { ArrowRight } from "lucide-react";
 
 export default function NeededNow() {
     const [requests, setRequests] = useState<DonationRequest[]>([]);
@@ -63,9 +64,10 @@ export default function NeededNow() {
 
                     <Link
                         href="/donation-requests"
-                        className="font-bold text-[#B42332] hover:underline"
+                        className="inline-flex items-center gap-2 font-bold text-[#B42332] hover:underline"
                     >
-                        View all requests →
+                        View all requests
+                        <ArrowRight className="h-4 w-4" />
                     </Link>
                 </div>
 

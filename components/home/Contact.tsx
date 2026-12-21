@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 
 type ContactStatus = "idle" | "sending" | "success" | "error";
 
@@ -224,9 +225,14 @@ export default function Contact() {
                                     disabled={status === "sending"}
                                     className="primary-btn disabled:cursor-not-allowed disabled:opacity-60"
                                 >
-                                    {status === "sending"
-                                        ? "Preparing..."
-                                        : "Send Message →"}
+                                    {status === "sending" ? (
+                                        "Preparing..."
+                                    ) : (
+                                        <>
+                                            Send Message
+                                            <Send className="ml-2 h-4 w-4" />
+                                        </>
+                                    )}
                                 </button>
                             </form>
                         </>
