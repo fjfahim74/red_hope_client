@@ -19,11 +19,13 @@ import {
     LogOut,
     ExternalLink,
     ChevronDown,
+    MessageCircle,
     type LucideIcon,
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 import Logo from "@/components/shared/Logo";
+import { useChatbot } from "@/components/chatbot/ChatbotProvider";
 
 interface NavItem {
     label: string;
@@ -82,6 +84,7 @@ export default function DashboardLayout({
 }) {
     const pathname = usePathname();
     const router = useRouter();
+    const { openChat } = useChatbot();
 
     const { data: session, isPending } = authClient.useSession();
 
@@ -332,90 +335,102 @@ export default function DashboardLayout({
                         </div>
                     </div>
 
-                    {/* Profile dropdown */}
-                    <div className="relative">
+                    <div className="flex shrink-0 items-center gap-3">
                         <button
                             type="button"
-                            onClick={() => setProfileOpen(!profileOpen)}
-                            aria-expanded={profileOpen}
-                            aria-label="Open profile menu"
-                            className="flex items-center gap-2 rounded-full border border-[#E7E3DC] py-1 pl-1 pr-3 transition hover:bg-[#F8F7F4]"
+                            onClick={openChat}
+                            className="flex h-10 items-center gap-2 rounded-lg border border-[#E7E3DC] bg-white px-3 text-sm font-semibold text-[#292524] transition hover:bg-[#FCEDEF] hover:text-[#B42332]"
+                            aria-label="Ask Donation Helper"
                         >
-                            {userImage ? (
-                                <img
-                                    src={userImage}
-                                    alt={userName}
-                                    className="h-9 w-9 rounded-full object-cover"
-                                />
-                            ) : (
-                                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEDEF] font-semibold text-[#B42332]">
-                                    {userName.charAt(0).toUpperCase()}
-                                </span>
-                            )}
-
-                            <span className="hidden max-w-32 truncate text-sm font-semibold text-[#292524] sm:block">
-                                {userName}
-                            </span>
-
-                            <ChevronDown size={15} className="text-[#727880]" />
+                            <MessageCircle size={17} />
+                            <span>Ask</span>
                         </button>
 
-                        {profileOpen && (
-                            <>
-                                <button
-                                    type="button"
-                                    aria-label="Close profile menu"
-                                    onClick={() => setProfileOpen(false)}
-                                    className="fixed inset-0 z-30 cursor-default"
-                                />
+                        {/* Profile dropdown */}
+                        <div className="relative">
+                            <button
+                                type="button"
+                                onClick={() => setProfileOpen(!profileOpen)}
+                                aria-expanded={profileOpen}
+                                aria-label="Open profile menu"
+                                className="flex items-center gap-2 rounded-full border border-[#E7E3DC] py-1 pl-1 pr-3 transition hover:bg-[#F8F7F4]"
+                            >
+                                {userImage ? (
+                                    <img
+                                        src={userImage}
+                                        alt={userName}
+                                        className="h-9 w-9 rounded-full object-cover"
+                                    />
+                                ) : (
+                                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEDEF] font-semibold text-[#B42332]">
+                                        {userName.charAt(0).toUpperCase()}
+                                    </span>
+                                )}
 
-                                <div className="absolute right-0 z-40 mt-3 w-64 overflow-hidden rounded-xl border border-[#E7E3DC] bg-white shadow-lg">
-                                    <div className="border-b border-[#E7E3DC] px-4 py-4">
-                                        <p className="truncate text-sm font-semibold text-[#292524]">
-                                            {userName}
-                                        </p>
+                                <span className="hidden max-w-32 truncate text-sm font-semibold text-[#292524] sm:block">
+                                    {userName}
+                                </span>
 
-                                        <p className="mt-1 truncate text-xs text-[#727880]">
-                                            {user?.email ?? ""}
-                                        </p>
+                                <ChevronDown size={15} className="text-[#727880]" />
+                            </button>
 
-                                        <span className="mt-3 inline-flex rounded-full bg-[#FCEDEF] px-3 py-1 text-xs font-semibold capitalize text-[#B42332]">
-                                            {role}
-                                        </span>
+                            {profileOpen && (
+                                <>
+                                    <button
+                                        type="button"
+                                        aria-label="Close profile menu"
+                                        onClick={() => setProfileOpen(false)}
+                                        className="fixed inset-0 z-30 cursor-default"
+                                    />
+
+                                    <div className="absolute right-0 z-40 mt-3 w-64 overflow-hidden rounded-xl border border-[#E7E3DC] bg-white shadow-lg">
+                                        <div className="border-b border-[#E7E3DC] px-4 py-4">
+                                            <p className="truncate text-sm font-semibold text-[#292524]">
+                                                {userName}
+                                            </p>
+
+                                            <p className="mt-1 truncate text-xs text-[#727880]">
+                                                {user?.email ?? ""}
+                                            </p>
+
+                                            <span className="mt-3 inline-flex rounded-full bg-[#FCEDEF] px-3 py-1 text-xs font-semibold capitalize text-[#B42332]">
+                                                {role}
+                                            </span>
+                                        </div>
+
+                                        <div className="p-2">
+                                            <Link
+                                                href="/dashboard/profile"
+                                                onClick={() => setProfileOpen(false)}
+                                                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#292524] transition hover:bg-[#F8F7F4]"
+                                            >
+                                                <UserCircle size={17} />
+                                                My Profile
+                                            </Link>
+
+                                            <Link
+                                                href="/"
+                                                onClick={() => setProfileOpen(false)}
+                                                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#292524] transition hover:bg-[#F8F7F4]"
+                                            >
+                                                <Home size={17} />
+                                                Back to Website
+                                            </Link>
+
+                                            <button
+                                                type="button"
+                                                onClick={handleLogout}
+                                                disabled={isSigningOut}
+                                                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#B42332] transition hover:bg-[#FCEDEF] disabled:opacity-50"
+                                            >
+                                                <LogOut size={17} />
+                                                {isSigningOut ? "Signing out..." : "Logout"}
+                                            </button>
+                                        </div>
                                     </div>
-
-                                    <div className="p-2">
-                                        <Link
-                                            href="/dashboard/profile"
-                                            onClick={() => setProfileOpen(false)}
-                                            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#292524] transition hover:bg-[#F8F7F4]"
-                                        >
-                                            <UserCircle size={17} />
-                                            My Profile
-                                        </Link>
-
-                                        <Link
-                                            href="/"
-                                            onClick={() => setProfileOpen(false)}
-                                            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#292524] transition hover:bg-[#F8F7F4]"
-                                        >
-                                            <Home size={17} />
-                                            Back to Website
-                                        </Link>
-
-                                        <button
-                                            type="button"
-                                            onClick={handleLogout}
-                                            disabled={isSigningOut}
-                                            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#B42332] transition hover:bg-[#FCEDEF] disabled:opacity-50"
-                                        >
-                                            <LogOut size={17} />
-                                            {isSigningOut ? "Signing out..." : "Logout"}
-                                        </button>
-                                    </div>
-                                </div>
-                            </>
-                        )}
+                                </>
+                            )}
+                        </div>
                     </div>
                 </header>
 
@@ -429,7 +444,7 @@ export default function DashboardLayout({
                 )}
 
                 {/* Full-width page content */}
-                <main className="min-h-[calc(100vh-4rem)] w-full min-w-0">
+                <main className="min-h-[calc(100vh-4rem)] w-full min-w-0 pb-20">
                     {children}
                 </main>
             </div>
