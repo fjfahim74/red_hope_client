@@ -79,10 +79,10 @@ export default function Contact() {
                                 Call us
                             </p>
                             <a
-                                href="tel:+8801700000000"
+                                href="tel:+8801700123456"
                                 className="mt-1 block text-2xl font-bold text-[#B42332]"
                             >
-                                +880 1700-000000
+                                +880 1700-123456
                             </a>
                         </div>
 

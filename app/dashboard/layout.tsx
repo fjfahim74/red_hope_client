@@ -287,7 +287,6 @@ export default function DashboardLayout({
                             <LogOut size={19} />
                         </button>
                     </div>
-                    <ExternalLink size={18} />
                 </div>
             </aside>
 

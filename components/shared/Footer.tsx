@@ -61,7 +61,7 @@ export default function Footer() {
                         <h3 className="mb-5 font-bold text-white">Contact</h3>
 
                         <div className="space-y-3 text-sm text-[#BEB8B1]">
-                            <p>+880 1700-000000</p>
+                            <p>+880 1700-123456</p>
                             <p>hello@redhope.org</p>
                             <p>Bangladesh</p>
                         </div>
