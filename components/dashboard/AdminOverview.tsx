@@ -67,7 +67,7 @@ export default function AdminOverview({
             value:
                 data?.totalFunding == null
                     ? "Not connected"
-                    : `${data.totalFunding.toLocaleString("en-US", {
+                    : `$${data.totalFunding.toLocaleString("en-US", {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                     })}`,
@@ -242,10 +242,6 @@ export default function AdminOverview({
                     </div>
                 </section>
             </div>
-
-            <p className="text-xs text-[#9A9690]">
-                Funding total will be connected when the funding/payment module is implemented.
-            </p>
         </div>
     );
 }

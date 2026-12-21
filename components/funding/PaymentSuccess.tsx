@@ -25,7 +25,13 @@ export default function PaymentSuccess({
     }, [isPending, session, router]);
 
     useEffect(() => {
-        if (!session || !sessionId) return;
+        if (!session) return;
+
+        if (!sessionId) {
+            setError("Payment session ID is missing. Please check your funding history.");
+            setLoading(false);
+            return;
+        }
 
         let active = true;
 

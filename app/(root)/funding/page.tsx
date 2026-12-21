@@ -219,9 +219,6 @@ export default function FundingPage() {
                                                             <p className="text-sm font-semibold text-[#292524]">
                                                                 {fund.donorName}
                                                             </p>
-                                                            <p className="text-xs text-[#727880]">
-                                                                {fund.donorEmail}
-                                                            </p>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -379,8 +376,8 @@ export default function FundingPage() {
                                         disabled={paymentLoading}
                                         onClick={() => setAmount(value)}
                                         className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition ${amount === value
-                                                ? "border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
-                                                : "border-[#E7E3DC] text-[#292524] hover:bg-[#F8F7F4]"
+                                            ? "border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
+                                            : "border-[#E7E3DC] text-[#292524] hover:bg-[#F8F7F4]"
                                             }`}
                                     >
                                         ${value}

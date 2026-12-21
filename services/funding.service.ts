@@ -2,9 +2,7 @@ import { apiRequest } from "@/lib/api";
 
 export interface FundingRecord {
     _id: string;
-    donorId: string;
     donorName: string;
-    donorEmail: string;
     donorImage?: string;
     amount: number;
     currency: string;
