@@ -8,6 +8,7 @@ import { authClient } from "@/lib/auth-client";
 import { donationRequestService } from "@/services/donationRequest.service";
 import type { DonationRequest } from "@/services/donationRequest.service";
 import { Suspense } from "react";
+import { ArrowLeft } from "lucide-react";
 
 function DonationRequestDetailsContent() {
     const params = useParams();
@@ -136,9 +137,9 @@ function DonationRequestDetailsContent() {
                     href="/donation-requests"
                     className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-stone-600 hover:text-[#B42332]"
                 >
-                    ← Back to requests
+                    <ArrowLeft size={16} />
+                    Back to requests
                 </Link>
-
                 <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px]">
                     <section className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
                         <div className="flex flex-wrap items-start gap-5">
@@ -192,7 +193,7 @@ function DonationRequestDetailsContent() {
                         </div>
                     </section>
 
-                    <aside className="space-y-5 lg:sticky lg:top-24">
+                    <aside className="space-y-5">
                         <div className="rounded-2xl border border-stone-200 bg-white p-6">
                             <h2 className="font-serif text-2xl font-semibold text-[#292524]">
                                 Ready to help?

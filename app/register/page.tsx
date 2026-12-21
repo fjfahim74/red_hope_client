@@ -7,11 +7,20 @@ import { useRouter } from "next/navigation";
 import LocationFields from "@/components/auth/LocationFields";
 import { authClient } from "@/lib/auth-client";
 import { uploadAvatar } from "@/lib/uploadAvatar";
+import { useEffect } from "react";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 export default function RegisterPage() {
     const router = useRouter();
+    const { data: session, isPending: sessionLoading } =
+        authClient.useSession();
+
+    useEffect(() => {
+        if (!sessionLoading && session) {
+            router.replace("/dashboard");
+        }
+    }, [session, sessionLoading, router]);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const [name, setName] = useState("");
@@ -101,6 +110,14 @@ export default function RegisterPage() {
 
     const labelClass =
         "mb-2 block text-sm font-medium text-[#292524]";
+
+    if (sessionLoading || session) {
+        return (
+            <main className="flex min-h-screen items-center justify-center bg-[#F8F7F4]">
+                <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F4C6CB] border-t-[#B42332]" />
+            </main>
+        );
+    }
 
     return (
         <main className="min-h-screen bg-[#F8F7F4] lg:grid lg:grid-cols-[40%_60%]">
@@ -294,8 +311,8 @@ export default function RegisterPage() {
                                         type="button"
                                         onClick={() => setBloodGroup(group)}
                                         className={`relative h-14 rounded-xl border text-lg font-semibold transition ${bloodGroup === group
-                                                ? "border-2 border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
-                                                : "border-[#E7E3DC] bg-white text-[#292524] hover:border-[#B42332]"
+                                            ? "border-2 border-[#B42332] bg-[#FCEDEF] text-[#B42332]"
+                                            : "border-[#E7E3DC] bg-white text-[#292524] hover:border-[#B42332]"
                                             }`}
                                     >
                                         {group}

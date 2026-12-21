@@ -74,7 +74,7 @@ const navigation: Record<string, NavItem[]> = {
 const exploreLinks: NavItem[] = [
     { label: "Browse Requests", href: "/donation-requests", icon: Search },
     { label: "Funding", href: "/funding", icon: Wallet },
-    { label: "Home", href: "/", icon: Home },
+    { label: "Back to Website", href: "/", icon: ExternalLink },
 ];
 
 export default function DashboardLayout({
@@ -170,14 +170,6 @@ export default function DashboardLayout({
             </Link>
         );
     };
-
-    if (isPending || !session) {
-        return (
-            <div className="flex min-h-screen items-center justify-center bg-[#F8F7F4]">
-                <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F4C6CB] border-t-[#B42332]" />
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-screen w-full overflow-x-clip bg-[#F8F7F4] lg:flex">
@@ -295,15 +287,7 @@ export default function DashboardLayout({
                             <LogOut size={19} />
                         </button>
                     </div>
-
-                    <Link
-                        href="/"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/60 transition hover:bg-white/5 hover:text-white"
-                    >
-                        <ExternalLink size={18} />
-                        Back to Website
-                    </Link>
+                    <ExternalLink size={18} />
                 </div>
             </aside>
 
@@ -324,15 +308,9 @@ export default function DashboardLayout({
                             <Menu size={21} />
                         </button>
 
-                        <div className="min-w-0">
-                            <p className="hidden text-xs text-[#9A9690] sm:block">
-                                RedHope / {role} dashboard
-                            </p>
-
-                            <h1 className="truncate text-lg font-semibold text-[#292524]">
-                                {getPageTitle()}
-                            </h1>
-                        </div>
+                        <h1 className="truncate text-lg font-semibold text-[#292524]">
+                            {getPageTitle()}
+                        </h1>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-3">

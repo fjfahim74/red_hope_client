@@ -8,6 +8,7 @@ import {
     donationRequestService,
     type DonationRequest,
 } from "@/services/donationRequest.service";
+import { authClient } from "@/lib/auth-client";
 
 function RequestSkeleton() {
     return (
@@ -30,6 +31,8 @@ export default function DonationRequestsPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [retry, setRetry] = useState(0);
+    const { data: session, isPending: sessionLoading } =
+        authClient.useSession();
 
     const loadRequests = useCallback(async () => {
         try {
@@ -113,12 +116,14 @@ export default function DonationRequestsPage() {
                         </p>
 
                         <div className="mt-6 flex flex-wrap justify-center gap-3">
-                            <Link
-                                href="/register"
-                                className="rounded-[10px] bg-[#B42332] px-6 py-3 text-sm font-semibold text-white hover:bg-[#961C29]"
-                            >
-                                Join as a Donor
-                            </Link>
+                            {!sessionLoading && (
+                                <Link
+                                    href={session ? "/dashboard" : "/register"}
+                                    className="rounded-[10px] bg-[#B42332] px-6 py-3 text-sm font-semibold text-white hover:bg-[#961C29]"
+                                >
+                                    {session ? "Go to Dashboard" : "Join as a Donor"}
+                                </Link>
+                            )}
 
                             <Link
                                 href="/search"

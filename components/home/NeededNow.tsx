@@ -9,8 +9,10 @@ import {
     type DonationRequest,
 } from "@/services/donationRequest.service";
 import { ArrowRight } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 export default function NeededNow() {
+    const { data: session, isPending } = authClient.useSession();
     const [requests, setRequests] = useState<DonationRequest[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -119,9 +121,11 @@ export default function NeededNow() {
                             Thank you for being ready. Your willingness to help matters.
                         </p>
 
-                        <Link href="/register" className="primary-btn mt-6">
-                            Become a Donor
-                        </Link>
+                        {!isPending && !session && (
+                            <Link href="/register" className="primary-btn mt-6">
+                                Become a Donor
+                            </Link>
+                        )}
                     </div>
                 )}
             </div>

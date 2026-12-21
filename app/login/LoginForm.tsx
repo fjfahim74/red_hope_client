@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -11,6 +11,13 @@ type LoginFormProps = {
 
 export default function LoginForm({ callbackUrl }: LoginFormProps) {
     const router = useRouter();
+    const { data: session, isPending } = authClient.useSession();
+
+    useEffect(() => {
+        if (session) {
+            router.replace("/dashboard");
+        }
+    }, [session, router]);
     const passwordRef = useRef<HTMLInputElement>(null);
 
     const [email, setEmail] = useState("");
@@ -68,6 +75,14 @@ export default function LoginForm({ callbackUrl }: LoginFormProps) {
             setIsSubmitting(false);
         }
     };
+
+    if (isPending || session) {
+        return (
+            <div className="flex min-h-screen items-center justify-center bg-[#F8F7F4]">
+                <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F4C6CB] border-t-[#B42332]" />
+            </div>
+        );
+    }
 
     return (
         <main className="min-h-screen bg-[#F8F7F4] lg:grid lg:grid-cols-[40%_60%]">
