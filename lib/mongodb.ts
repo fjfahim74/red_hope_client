@@ -20,7 +20,7 @@ export function getMongoClient(): MongoClient {
         globalForMongo.__assignment10MongoClient = new MongoClient(
             getMongoUri(),
             {
-                serverSelectionTimeoutMS: 5000,
+                serverSelectionTimeoutMS: 30000,
             }
         );
     }
