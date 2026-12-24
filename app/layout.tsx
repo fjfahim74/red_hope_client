@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ChatbotProvider from "@/components/chatbot/ChatbotProvider";
 import { Suspense } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export const metadata: Metadata = {
   title: "RedHope",
@@ -23,6 +25,13 @@ export default function RootLayout({
             {children}
           </ChatbotProvider>
         </Suspense>
+
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          newestOnTop
+          theme="light"
+        />
       </body>
     </html>
   );

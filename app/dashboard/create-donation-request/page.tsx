@@ -7,6 +7,7 @@ import { authClient } from "@/lib/auth-client";
 import LocationFields from "@/components/auth/LocationFields";
 import { donationRequestService } from "@/services/donationRequest.service";
 import type { CreateDonationRequest } from "@/services/donationRequest.service";
+import { toast } from "react-toastify";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -29,7 +30,6 @@ export default function CreateDonationRequestPage() {
 
     const [form, setForm] = useState<CreateDonationRequest>(initialForm);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [errorMessage, setErrorMessage] = useState("");
 
     useEffect(() => {
         if (!isPending && !session) {
@@ -58,7 +58,6 @@ export default function CreateDonationRequestPage() {
         event: React.FormEvent<HTMLFormElement>
     ) => {
         event.preventDefault();
-        setErrorMessage("");
 
         if (
             !form.recipientName.trim() ||
@@ -69,14 +68,14 @@ export default function CreateDonationRequestPage() {
             !form.bloodGroup ||
             !form.donationDate ||
             !form.donationTime ||
-            form.requestMessage.trim().length < 10
+            !form.requestMessage.trim()
         ) {
-            setErrorMessage("Please complete all required fields.");
+            toast.error("Please complete all required fields.");
             return;
         }
 
-        if (form.donationDate < today) {
-            setErrorMessage("Donation date cannot be in the past.");
+        if (form.requestMessage.trim().length < 10) {
+            toast.error("Additional message must be at least 10 characters.");
             return;
         }
 
@@ -92,9 +91,10 @@ export default function CreateDonationRequestPage() {
                     requestMessage: form.requestMessage.trim(),
                 });
 
+            toast.success("Donation request created successfully!");
             router.push(`/donation-requests/${createdRequest._id}`);
         } catch (error) {
-            setErrorMessage(
+            toast.error(
                 error instanceof Error
                     ? error.message
                     : "Failed to create donation request. Please try again."
@@ -159,17 +159,9 @@ export default function CreateDonationRequestPage() {
                     </div>
                 )}
 
-                {errorMessage && (
-                    <div
-                        role="alert"
-                        className="mb-6 rounded-xl border border-[#F4C6CB] bg-[#F8DADD] p-4 text-sm text-[#7A1721]"
-                    >
-                        {errorMessage}
-                    </div>
-                )}
 
                 <form
-                    onSubmit={handleSubmit}
+                    onSubmit={handleSubmit} noValidate
                     className="overflow-hidden rounded-2xl border border-[#E7E3DC] bg-white"
                 >
                     {/* Requester information */}
@@ -370,9 +362,15 @@ export default function CreateDonationRequestPage() {
                                 required
                                 disabled={isBlocked || isSubmitting}
                             />
-                            <p className="mt-1 text-right text-xs text-[#727880]">
-                                {form.requestMessage.length}/500 characters
-                            </p>
+                            <div className="mt-2 flex items-center justify-between">
+                                <p className="text-xs text-[#727880]">
+                                    Minimum 10 characters.
+                                </p>
+
+                                <p className="text-xs text-[#727880]">
+                                    {form.requestMessage.length}/500 characters
+                                </p>
+                            </div>
                         </div>
 
                         <div className="rounded-xl border border-[#F4C6CB] bg-[#FCEDEF] p-4 text-sm leading-6 text-[#7A1721]">

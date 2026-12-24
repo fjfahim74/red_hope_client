@@ -1,14 +1,17 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
 import { ChevronDown } from "lucide-react";
 
 export default function Navbar() {
     const router = useRouter();
+    const pathname = usePathname();
+
     const { data: session, isPending } = authClient.useSession();
 
     const [menuOpen, setMenuOpen] = useState(false);
@@ -24,19 +27,39 @@ export default function Navbar() {
         router.refresh();
     };
 
+    const isActive = (path: string) => {
+        if (path === "/") {
+            return pathname === "/";
+        }
+
+        return pathname.startsWith(path);
+    };
+
+    const desktopLinkClass = (path: string) =>
+        `text-sm font-semibold transition-colors ${isActive(path)
+            ? "text-[#B42332]"
+            : "text-[#292524] hover:text-[#B42332]"
+        }`;
+
+    const mobileLinkClass = (path: string) =>
+        `rounded-lg p-3 transition-colors ${isActive(path)
+            ? "bg-[#FCEDEF] font-semibold text-[#B42332]"
+            : "hover:bg-[#FCEDEF]"
+        }`;
+
     return (
         <header className="sticky top-0 z-50 border-b border-[#E7E3DC] bg-[#F8F7F4]/95 backdrop-blur">
             <nav className="section-container flex h-[76px] items-center justify-between">
                 <Logo />
 
                 <div className="hidden items-center gap-9 lg:flex">
-                    <Link href="/" className="font-semibold text-[#B42332]">
+                    <Link href="/" className={desktopLinkClass("/")}>
                         Home
                     </Link>
 
                     <Link
                         href="/donation-requests"
-                        className="text-sm font-semibold text-[#292524] hover:text-[#B42332]"
+                        className={desktopLinkClass("/donation-requests")}
                     >
                         Donation Requests
                     </Link>
@@ -44,7 +67,7 @@ export default function Navbar() {
                     {user && (
                         <Link
                             href="/funding"
-                            className="text-sm font-semibold text-[#292524] hover:text-[#B42332]"
+                            className={desktopLinkClass("/funding")}
                         >
                             Funding
                         </Link>
@@ -137,7 +160,7 @@ export default function Navbar() {
                         <Link
                             href="/"
                             onClick={() => setMobileOpen(false)}
-                            className="rounded-lg p-3 hover:bg-[#FCEDEF]"
+                            className={mobileLinkClass("/")}
                         >
                             Home
                         </Link>
@@ -145,7 +168,7 @@ export default function Navbar() {
                         <Link
                             href="/donation-requests"
                             onClick={() => setMobileOpen(false)}
-                            className="rounded-lg p-3 hover:bg-[#FCEDEF]"
+                            className={mobileLinkClass("/donation-requests")}
                         >
                             Donation Requests
                         </Link>
@@ -155,7 +178,7 @@ export default function Navbar() {
                                 <Link
                                     href="/funding"
                                     onClick={() => setMobileOpen(false)}
-                                    className="rounded-lg p-3 hover:bg-[#FCEDEF]"
+                                    className={mobileLinkClass("/funding")}
                                 >
                                     Funding
                                 </Link>
@@ -163,7 +186,7 @@ export default function Navbar() {
                                 <Link
                                     href="/dashboard"
                                     onClick={() => setMobileOpen(false)}
-                                    className="rounded-lg p-3 hover:bg-[#FCEDEF]"
+                                    className={mobileLinkClass("/dashboard")}
                                 >
                                     Dashboard
                                 </Link>
@@ -180,7 +203,7 @@ export default function Navbar() {
                                 <Link
                                     href="/login"
                                     onClick={() => setMobileOpen(false)}
-                                    className="rounded-lg p-3 hover:bg-[#FCEDEF]"
+                                    className={mobileLinkClass("/login")}
                                 >
                                     Login
                                 </Link>

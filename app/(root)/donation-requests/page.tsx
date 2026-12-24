@@ -66,20 +66,37 @@ export default function DonationRequestsPage() {
     return (
         <main className="min-h-screen bg-[#F8F7F4]">
             <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-                <div className="mb-10">
-                    <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-[#B42332]">
-                        Make a difference
-                    </p>
 
-                    <h1 className="font-serif text-3xl font-semibold text-[#292524] sm:text-4xl">
-                        Blood donation requests
-                    </h1>
+                <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-[#B42332]">
+                            Make a difference
+                        </p>
 
-                    <p className="mt-3 max-w-2xl text-base text-[#5B6470]">
-                        People are waiting for your help. Explore current blood donation
-                        requests and find someone who needs you.
-                    </p>
+                        <h1 className="font-serif text-3xl font-semibold text-[#292524] sm:text-4xl">
+                            Blood donation requests
+                        </h1>
+
+                        <p className="mt-3 max-w-2xl text-base text-[#5B6470]">
+                            People are waiting for your help. Explore current blood donation
+                            requests and find someone who needs you.
+                        </p>
+                    </div>
+
+                    {!sessionLoading && (!session || session.user.role === "donor") && (
+                        <Link
+                            href={
+                                session
+                                    ? "/dashboard/create-donation-request"
+                                    : "/register"
+                            }
+                            className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[#B42332] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#961C29]"
+                        >
+                            {session ? "Create Donation Request" : "Join as a Donor"}
+                        </Link>
+                    )}
                 </div>
+
 
                 {loading ? (
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -299,7 +299,7 @@ export default function AllDonationRequestsPage() {
                                     <th className="px-4 py-4">Location</th>
                                     <th className="px-4 py-4">Date</th>
                                     <th className="px-4 py-4">Status</th>
-                                    <th className="px-4 py-4">Manage</th>
+                                    <th className="w-[350px] whitespace-nowrap px-4 py-4">Manage</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[#E7E3DC]">
@@ -334,12 +334,12 @@ export default function AllDonationRequestsPage() {
                                             {request.recipientDistrict}
                                         </td>
 
-                                        <td className="px-4 py-4 text-sm text-[#5B6470]">
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-[#5B6470]">
                                             {request.donationDate}
                                         </td>
 
                                         <td className="px-4 py-4">
-                                            <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${statusStyle(request.donationStatus)}`}>
+                                            <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold capitalize ${statusStyle(request.donationStatus)}`}>
                                                 {request.donationStatus === "inprogress"
                                                     ? "In Progress"
                                                     : request.donationStatus}
@@ -347,8 +347,8 @@ export default function AllDonationRequestsPage() {
                                         </td>
 
 
-                                        <td className="px-4 py-4">
-                                            <div className="flex flex-wrap gap-2">
+                                        <td className="w-[350px] whitespace-nowrap px-4 py-4">
+                                            <div className="flex flex-nowrap items-center gap-2">
                                                 <Link
                                                     href={`/donation-requests/${request._id}`}
                                                     className="rounded-lg border border-[#E7E3DC] px-3 py-2 text-xs font-medium text-[#292524]"
