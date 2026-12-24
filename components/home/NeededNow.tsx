@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import RequestCard from "@/components/donation-requests/RequestCard";
 import {
     donationRequestService,
@@ -16,6 +17,7 @@ export default function NeededNow() {
     const [requests, setRequests] = useState<DonationRequest[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const shouldReduceMotion = useReducedMotion();
 
     const loadRequests = useCallback(async () => {
         try {
@@ -47,6 +49,22 @@ export default function NeededNow() {
     useEffect(() => {
         loadRequests();
     }, [loadRequests]);
+
+    const handleSpotlight = (
+        event: React.PointerEvent<HTMLDivElement>
+    ) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+
+        event.currentTarget.style.setProperty(
+            "--spotlight-x",
+            `${event.clientX - rect.left}px`
+        );
+
+        event.currentTarget.style.setProperty(
+            "--spotlight-y",
+            `${event.clientY - rect.top}px`
+        );
+    };
 
     return (
         <section className="bg-white py-20">
@@ -100,11 +118,28 @@ export default function NeededNow() {
                     </div>
                 ) : requests.length > 0 ? (
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {requests.map((request) => (
-                            <RequestCard
+                        {requests.map((request, index) => (
+                            <motion.div
                                 key={request._id}
-                                request={request}
-                            />
+                                className="request-spotlight rounded-2xl p-px"
+                                initial={
+                                    shouldReduceMotion
+                                        ? false
+                                        : { opacity: 0, y: 20 }
+                                }
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{
+                                    duration: 0.5,
+                                    delay: shouldReduceMotion ? 0 : index * 0.12,
+                                }}
+                                whileHover={
+                                    shouldReduceMotion ? {} : { y: -5 }
+                                }
+                                onPointerMove={handleSpotlight}
+                            >
+                                <RequestCard request={request} />
+                            </motion.div>
                         ))}
                     </div>
                 ) : (

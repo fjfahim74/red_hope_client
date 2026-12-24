@@ -128,3 +128,92 @@ button {
     width: 100%;
   }
 }
+
+
+/* =========================================
+   REDHOPE HOMEPAGE VISUAL POLISH
+========================================= */
+
+/* Subtle grid behind Hero */
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(rgba(180, 35, 50, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 35, 50, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.7),
+      transparent 90%);
+}
+
+/* Animated marquee */
+.redhope-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: redhope-marquee 32s linear infinite;
+}
+
+.redhope-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@keyframes redhope-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.redhope-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Needed Now card spotlight */
+.request-spotlight {
+  position: relative;
+  background: radial-gradient(300px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      rgba(180, 35, 50, 0.25),
+      rgba(180, 35, 50, 0.04) 45%,
+      transparent 75%);
+  transition:
+    box-shadow 0.3s ease,
+    background 0.2s ease;
+}
+
+.request-spotlight:hover {
+  box-shadow: 0 14px 30px rgba(41, 37, 36, 0.09);
+}
+
+/* Accessible keyboard focus */
+.primary-btn:focus-visible,
+.outline-btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(180, 35, 50, 0.35);
+  outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .redhope-marquee-track {
+    animation: none;
+  }
+
+  .redhope-marquee-group:nth-child(2) {
+    display: none;
+  }
+
+  .request-spotlight,
+  .request-spotlight:hover {
+    transition: none;
+    box-shadow: none;
+  }
+}
