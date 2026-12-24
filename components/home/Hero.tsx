@@ -56,7 +56,7 @@ export default function Hero() {
             {/* Floating decorative blood cells */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 overflow-hidden"
+                className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block"
             >
                 {decorations.map((item, index) => (
                     <motion.span
@@ -150,7 +150,7 @@ export default function Hero() {
 
                 </motion.div>
 
-                {/* Existing Animated Blood Drop */}
+                {/* Existing Animated Blood Drop — hidden on mobile */}
                 <motion.div
                     initial={
                         shouldReduceMotion
@@ -163,7 +163,7 @@ export default function Hero() {
                         delay: 0.2,
                         ease: "easeOut",
                     }}
-                    className="relative mx-auto flex h-[420px] w-full max-w-[480px] items-center justify-center"
+                    className="relative mx-auto hidden h-[420px] w-full max-w-[480px] items-center justify-center sm:flex"
                 >
                     <BloodDrop />
                 </motion.div>
