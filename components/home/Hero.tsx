@@ -87,22 +87,26 @@ export default function Hero() {
                 ))}
             </div>
 
-            <div className="section-container relative z-10 grid min-h-[610px] items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+            {/* Hero Layout */}
+            <div className="section-container relative z-10 grid min-h-[520px] items-center gap-10 py-14 sm:min-h-[610px] sm:gap-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
 
                 {/* Hero Content */}
                 <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7, ease: "easeOut" }}
+                    className="flex w-full flex-col items-center text-center sm:items-start sm:text-left"
                 >
-                    <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#F4C6CB] bg-[#FCEDEF] px-4 py-2 text-sm font-semibold text-[#B42332]">
+                    {/* Badge */}
+                    <div className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-[#F4C6CB] bg-[#FCEDEF] px-4 py-2 text-sm font-semibold text-[#B42332] sm:mx-0">
                         <span className="animate-pulse">♥</span>
                         Find a donor. Be a donor.
                     </div>
 
+                    {/* Heading */}
                     <h1
                         aria-label={headline}
-                        className="display-font max-w-[650px] text-[42px] leading-[1.12] font-bold tracking-tight text-[#292524] sm:text-[54px] lg:text-[62px]"
+                        className="display-font mx-auto max-w-[600px] text-[34px] leading-[1.18] font-bold tracking-tight text-[#292524] sm:mx-0 sm:max-w-[650px] sm:text-[44px] sm:leading-[1.14] lg:text-[56px] lg:leading-[1.07]"
                     >
                         {headline.split(" ").map((word, index) => (
                             <motion.span
@@ -117,7 +121,9 @@ export default function Hero() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{
                                     duration: 0.45,
-                                    delay: shouldReduceMotion ? 0 : 0.15 + index * 0.055,
+                                    delay: shouldReduceMotion
+                                        ? 0
+                                        : 0.15 + index * 0.055,
                                 }}
                             >
                                 {word}
@@ -125,29 +131,36 @@ export default function Hero() {
                         ))}
                     </h1>
 
-                    <p className="mt-7 max-w-[510px] text-lg leading-8 text-[#5B6470]">
+                    {/* Description */}
+                    <p className="mx-auto mt-6 max-w-[460px] text-base leading-[1.7] text-[#5B6470] sm:mx-0 sm:mt-7 sm:max-w-[510px] sm:text-lg sm:leading-8">
                         Join a community of donors, post a request in minutes, and find
                         the right blood group close to home. One small act can make a
                         lifetime of difference.
                     </p>
 
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                        <Link href={primaryLink} className="primary-btn">
+                    {/* Action Buttons */}
+                    <div className="mt-8 flex w-full max-w-[340px] flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row">
+                        <Link
+                            href={primaryLink}
+                            className="primary-btn w-full justify-center sm:w-auto"
+                        >
                             {primaryLabel}
                             <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
 
-                        <Link href="/search" className="outline-btn">
+                        <Link
+                            href="/search"
+                            className="outline-btn w-full justify-center sm:w-auto"
+                        >
                             <Search className="mr-2 h-4 w-4" />
                             Search Donors
                         </Link>
                     </div>
 
-                    <p className="mt-5 text-sm text-[#5B6470]">
+                    {/* Trust Text */}
+                    <p className="mt-5 text-center text-sm text-[#5B6470] sm:text-left">
                         ✓ Free to join <span className="mx-2">·</span> Takes about 2 minutes
                     </p>
-
-
                 </motion.div>
 
                 {/* Existing Animated Blood Drop — hidden on mobile */}
